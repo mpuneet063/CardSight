@@ -84,7 +84,8 @@ def _html(text: str):
 
 def apply():
     st.markdown(CSS.replace("\n\n", "\n"), unsafe_allow_html=True)
-
+    st.sidebar.page_link("streamlit_app.py", label="Home")
+    st.sidebar.page_link("pages/monitoring.py", label="Admin")
 
 def title(name: str, lead: str, meta: str):
     _html(f"""<div class="cs-title"><div class="suits" aria-hidden="true">♠<b>♥</b>♣<b>♦</b></div>
