@@ -53,7 +53,7 @@ def phone_photo(img_bgr:np.ndarray, rng:np.random.Generator, strength:float = 1.
 
 
 if __name__ == "__main__":
-    card = cv2.imread("/workspaces/CardSight/scripts/pokemon.jpg")
+    card = cv2.imr")
     if card is None:
         sys.exit(f"Could not read {sys.argv[1]}")
 
