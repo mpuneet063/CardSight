@@ -9,11 +9,11 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app import storage
-from cardsight.data import EmbeddingSet, sha256
-from cardsight.distort import phone_photo
-from cardsight.embed import Embedder
-from cardsight.registry import load_model
-from cardsight.search import CardIndex
+from scripts.data import EmbeddingSet, sha256
+from scripts.distort import phone_photo
+from scripts.embed import Embedder
+from scripts.registry import load_model
+from scripts.search import CardIndex
 
 st.set_page_config(page_title="CardSight", page_icon="🃏", layout="wide")
 

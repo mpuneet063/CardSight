@@ -37,7 +37,7 @@ def phone_photo(img_bgr:np.ndarray, rng:np.random.Generator, strength:float = 1.
     alpha = min(rng.uniform(0.2, 0.6)* strength, 1.0)
     ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
     dist2 = (xs - cx) ** 2 + (ys - cy)**2
-    mask = np.exp(-dist2 / (2 * radius**2))      # 1 at centre, fading to 0
+    mask = np.exp(-dist2 / (2 * radius**2))[..., None]
     img = img * (1 - alpha * mask) + 255 * alpha * mask
 
     # BLUR
@@ -53,7 +53,7 @@ def phone_photo(img_bgr:np.ndarray, rng:np.random.Generator, strength:float = 1.
 
 
 if __name__ == "__main__":
-    card = cv2.imr")
+    card = cv2.imread(sys.argv[1])
     if card is None:
         sys.exit(f"Could not read {sys.argv[1]}")
 

@@ -7,8 +7,8 @@ import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from app import storage
-from cardsight.data import PRODUCTION, ROOT
-from cardsight.drift import check_drift
+from scripts.data import PRODUCTION, ROOT
+from scripts.drift import check_drift
 
 st.set_page_config(page_title="CardSight monitoring", page_icon="🃏", layout="wide")
 st.title("Monitoring")
@@ -56,5 +56,5 @@ if demo.exists():
 
 st.subheader("Corrections for retraining")
 st.download_button("Export corrections.json", storage.export_corrections(), "corrections.json", "application/json")
-st.caption("Check these by hand, then run: python -m scripts.retrain corrections.json. "
+st.caption("Check these by hand, then run: python -m run.retrain corrections.json. "
            "This log resets when the app is redeployed, so export first.")

@@ -1,8 +1,8 @@
 """The projection head: one small layer trained on top of frozen DINOv2 embeddings.
 
-    python -m cardsight.train_head --baseline        # no training, plain DINOv2
-    python -m cardsight.train_head --lr 1e-3         # train a head
-    python -m cardsight.train_head --shuffle-labels  # deliberately broken, to test the gate
+    python -m scripts.train_head --baseline        # no training, plain DINOv2
+    python -m scripts.train_head --lr 1e-3         # train a head
+    python -m scripts.train_head --shuffle-labels  # deliberately broken, to test the gate
 """
 import argparse
 
@@ -11,8 +11,8 @@ import torch
 import torch.nn.functional as F
 from torch import nn
 
-from cardsight.data import EmbeddingSet
-from cardsight.search import topk_accuracy
+from scripts.data import EmbeddingSet
+from scripts.search import topk_accuracy
 
 
 class Head(nn.Module):
@@ -96,7 +96,7 @@ def train(data: EmbeddingSet, lr: float = 1e-3, temperature: float = 0.07, epoch
 
 
 def main():
-    from cardsight.registry import log_candidate, tracked_run
+    from scripts.registry import log_candidate, tracked_run
 
     p = argparse.ArgumentParser()
     p.add_argument("--baseline", action="store_true")
@@ -119,7 +119,7 @@ def main():
             head, metrics = train(data, on_epoch=log_epoch, **params)
         version = log_candidate(head, kind, metrics, data)
     print(f"registered version {version} ({kind}):", {k: round(v, 4) for k, v in metrics.items()})
-    print(f"next: python -m scripts.promote --version {version}")
+    print(f"next: python -m run.promote --version {version}")
 
 
 if __name__ == "__main__":

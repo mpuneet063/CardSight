@@ -42,7 +42,7 @@ class EmbeddingSet:
         f = np.load(Path(folder) / "embeddings.npz")
         if str(f["data_version"]) != self.manifest["data_version"]:
             raise ValueError("Embeddings were built from a different data version. "
-                             "Run: python -m scripts.build_index")
+                             "Run: python -m run.build_index")
         self.clean = unit(f["clean"])
         self.queries = unit(f["queries"])
 

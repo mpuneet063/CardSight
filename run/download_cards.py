@@ -1,7 +1,7 @@
 """Download the card list and images, split them, and write data/manifest.json.
 
-    python -m scripts.download_cards            # 1,500 cards, about 7 minutes
-    python -m scripts.download_cards --n 60     # quick trial
+    python -m run.download_cards            # 1,500 cards, about 7 minutes
+    python -m run.download_cards --n 60     # quick trial
 
 Safe to stop and run again: images already on disk are not fetched twice.
 """
@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import requests
 
-from cardsight.data import MANIFEST, RAW, data_version, sha256
+from scripts.data import MANIFEST, RAW, data_version, sha256
 
 CSV = "https://huggingface.co/datasets/TheFusion21/PokemonCards/resolve/main/train.csv"
 DELAY = 0.25        # seconds between downloads, to go easy on the image host

@@ -2,7 +2,7 @@
 
 Read through corrections.json first and delete anything wrong: a bad correction teaches a bad lesson.
 
-    python -m scripts.retrain corrections.json
+    python -m run.retrain corrections.json
 """
 import argparse
 import json
@@ -11,10 +11,10 @@ from pathlib import Path
 
 import numpy as np
 
-from cardsight.data import PRODUCTION, EmbeddingSet, unit
-from cardsight.gate import report, run_gate
-from cardsight.registry import fetch_version, log_candidate, tracked_run
-from cardsight.train_head import train
+from scripts.data import PRODUCTION, EmbeddingSet, unit
+from scripts.gate import report, run_gate
+from scripts.registry import fetch_version, log_candidate, tracked_run
+from scripts.train_head import train
 
 
 def usable(corrections: list[dict], data: EmbeddingSet) -> list[tuple[np.ndarray, int]]:
@@ -47,7 +47,7 @@ def main():
         result = run_gate(Path(tmp), PRODUCTION, data)
     print(report(result))
     if result["passed"]:
-        print(f"To make it live: python -m scripts.promote --version {version}")
+        print(f"To make it live: python -m run.promote --version {version}")
 
 
 if __name__ == "__main__":

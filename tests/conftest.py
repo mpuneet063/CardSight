@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from cardsight.data import EmbeddingSet, data_version, unit
+from scripts.data import EmbeddingSet, data_version, unit
 
 
 @pytest.fixture

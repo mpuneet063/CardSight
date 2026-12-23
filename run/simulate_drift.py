@@ -1,17 +1,17 @@
 """Show that the drift check works, using normal and very poor SIMULATED photos.
 
-    python -m scripts.simulate_drift
+    python -m run.simulate_drift
 """
 import json
 
 import cv2
 import numpy as np
 
-from cardsight.data import RAW, ROOT, EmbeddingSet
-from cardsight.distort import phone_photo
-from cardsight.drift import check_drift
-from cardsight.embed import Embedder
-from cardsight.registry import PRODUCTION, load_model
+from scripts.data import RAW, ROOT, EmbeddingSet
+from scripts.distort import phone_photo
+from scripts.drift import check_drift
+from scripts.embed import Embedder
+from scripts.registry import PRODUCTION, load_model
 
 
 def main():

@@ -1,14 +1,14 @@
 """The quality gate. Blocks a model that is worse than the one in production.
 
-    python -m cardsight.gate --candidate models/production --production path/to/old/model
+    python -m scripts.gate --candidate models/production --production path/to/old/model
 """
 import argparse
 import sys
 from pathlib import Path
 
-from cardsight.data import EmbeddingSet
-from cardsight.registry import load_model
-from cardsight.train_head import Head, evaluate, summary
+from scripts.data import EmbeddingSet
+from scripts.registry import load_model
+from scripts.train_head import Head, evaluate, summary
 
 MAX_DROP = 0.01     # allowed fall in validation top-1 accuracy: 1 percentage point
 

@@ -9,7 +9,7 @@ from pathlib import Path
 
 import torch
 
-from cardsight.data import PRODUCTION, ROOT
+from scripts.data import PRODUCTION, ROOT
 
 MODEL_NAME = "cardsight-head"
 
@@ -52,7 +52,7 @@ def save_model(folder: Path, head, card: dict):
 
 
 def load_model(folder: Path = PRODUCTION):
-    from cardsight.train_head import Head
+    from scripts.train_head import Head
     folder = Path(folder)
     card = json.loads((folder / "model_card.json").read_text(encoding="utf-8"))
     state = torch.load(folder / "head.pt", weights_only=True)

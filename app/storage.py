@@ -55,7 +55,7 @@ def history() -> list[dict]:
 
 
 def export_corrections() -> str:
-    """Overridden predictions with a known right answer, ready for scripts/retrain.py."""
+    """Overridden predictions with a known right answer, ready for run/retrain.py."""
     with _connect() as con:
         rows = con.execute(
             "SELECT p.embedding, p.suggested_id, p.model_version, d.final_id, d.created"

@@ -23,4 +23,4 @@ jobs:
         if: github.event_name == 'pull_request' && hashFiles('models/production/head.pt') != ''
         run: |
           git worktree add /tmp/base "origin/${{ github.base_ref }}"
-          python -m cardsight.gate --candidate models/production --production /tmp/base/models/production
+          python -m scripts.gate --candidate models/production --production /tmp/base/models/production

@@ -1,6 +1,6 @@
 """Run the gate on a registered version. If it passes, it becomes the production model.
 
-    python -m scripts.promote --version 2
+    python -m run.promote --version 2
 """
 import argparse
 import json
@@ -9,10 +9,10 @@ import sys
 import tempfile
 from pathlib import Path
 
-from cardsight.data import PRODUCTION, EmbeddingSet
-from cardsight.gate import report, run_gate
-from cardsight.registry import fetch_version, load_model, mark_production
-from cardsight.train_head import evaluate
+from scripts.data import PRODUCTION, EmbeddingSet
+from scripts.gate import report, run_gate
+from scripts.registry import fetch_version, load_model, mark_production
+from scripts.train_head import evaluate
 
 
 def main():

@@ -1,6 +1,6 @@
 """Embed every card and its distorted copies once, so training takes seconds.
 
-    python -m scripts.build_index
+    python -m run.build_index
 """
 import argparse
 import time
@@ -8,9 +8,9 @@ import time
 import cv2
 import numpy as np
 
-from cardsight.data import EMBEDDINGS, RAW, load_manifest, sha256
-from cardsight.distort import phone_photo
-from cardsight.embed import Embedder
+from scripts.data import EMBEDDINGS, RAW, load_manifest, sha256
+from scripts.distort import phone_photo
+from scripts.embed import Embedder
 
 
 def main():

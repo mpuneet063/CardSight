@@ -1,14 +1,14 @@
 """Final test-set results: plain DINOv2 against the production model. Run this ONCE, at the end.
 
-    python -m scripts.evaluate
+    python -m run.evaluate
 """
 import json
 
 import numpy as np
 
-from cardsight.data import ROOT, EmbeddingSet
-from cardsight.registry import load_model
-from cardsight.train_head import Head, evaluate
+from scripts.data import ROOT, EmbeddingSet
+from scripts.registry import load_model
+from scripts.train_head import Head, evaluate
 
 
 def main():
