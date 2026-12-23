@@ -57,5 +57,4 @@ if demo.exists():
 
 st.subheader("Corrections for retraining")
 st.download_button("Export corrections.json", storage.export_corrections(), "corrections.json", "application/json")
-st.caption("Check these by hand, then run: python -m run.retrain corrections.json. "
-           "This log resets when the app is redeployed, so export first.")
+
