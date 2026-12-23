@@ -1,0 +1,14 @@
+{
+  "kind": "head",
+  "run_id": "2875d0321dd54a1a8923a8fdfe778e28",
+  "data_version": "c50d47e110e0",
+  "code_commit": "dbb0f12",
+  "metrics": {
+    "best_epoch": 2,
+    "val_top1": 0.99875,
+    "val_top5": 1.0,
+    "val_name_top1": 0.99875
+  },
+  "created": "2026-12-23T13:54:48+00:00",
+  "version": 2
+}
