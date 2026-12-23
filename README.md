@@ -1,6 +1,6 @@
 # CardSight
 
-[![The CardSight app suggesting a match for a card image](docs/app.png)](https://cardval.streamlit.app)
+![The CardSight app suggesting a match for a card image](docs/img.png)
 
 **Try it:** [cardval.streamlit.app](https://cardval.streamlit.app)
 
