@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: pip install -r requirements.txt pytest
+      - run: python -m pytest -q
+
+      - name: Quality gate (this branch's model against main's)
+        if: github.event_name == 'pull_request' && hashFiles('models/production/head.pt') != ''
+        run: |
+          git worktree add /tmp/base "origin/${{ github.base_ref }}"
+          python -m cardsight.gate --candidate models/production --production /tmp/base/models/production
