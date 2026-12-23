@@ -37,7 +37,8 @@ h2, h3 { font-family: 'Limelight', Georgia, serif !important; color: #F0CB6B !im
 .cs-win .who { font-family: 'Limelight', Georgia, serif; font-size: clamp(1.5rem, 3.4vw, 2.3rem); line-height: 1.12; color: #FFF6DD; }
 .cs-win .set { font-family: 'Barlow', sans-serif; font-size: 1.1rem; color: #D9E3DA; margin: .3rem 0 1rem; }
 .cs-win .note { font-family: 'Barlow', sans-serif; font-size: .88rem; color: #B9CBBF; margin-top: .7rem; }
-
+.stamp { display: inline-block; transform: rotate(-7deg); padding: .35em .7em; border: 4px double #E5604F; border-radius: 8px;
+  font-family: 'Limelight', Georgia, serif; font-size: 1.7rem; text-transform: uppercase; color: #E5604F; }
 .chip { display: inline-flex; align-items: center; justify-content: center; border-radius: 50%;
   font-family: 'Barlow', sans-serif; font-weight: 700; color: #FFF6DD; background: #B3392B;
   border: .32em dashed #FFF6DD; box-shadow: 0 0 0 .14em #B3392B, 0 5px 10px rgba(0,0,0,.45); }
@@ -98,13 +99,12 @@ def empty_table():
 def suggestion(m: dict, latency_ms: float):
     _html(f"""<div class="cs-win"><img src="{escape(m['image_url'])}" alt="{escape(m['name'])} card">
         <div><div class="who">{escape(m['name'])}</div><div class="set">{escape(m['set'])}</div>
-        <span class="chip big">{m['score']:.2f}</span>
-        <div class="note">Similarity score. 1 is identical; this is not a probability. Found in {latency_ms:.0f} ms.</div></div></div>""")
+        <span class="stamp">{m['score']:.0%} match</span></div></div>""")
 
 
 def other_matches(matches: list[dict]):
     cards = "".join(
         f"""<figure style="animation-delay:{0.12 * (i + 1):.2f}s"><img src="{escape(m['image_url'])}" alt="{escape(m['name'])} card">
-        <figcaption><b>{escape(m['name'])}</b><br>{escape(m['set'])}<br><i>{m['score']:.2f}</i></figcaption></figure>"""
+        <figcaption><b>{escape(m['name'])}</b><br>{escape(m['set'])}<br><i>{m['score']:.0%}</i></figcaption></figure>"""
         for i, m in enumerate(matches))
     _html(f'<div class="cs-hand">{cards}</div>')
