@@ -6,17 +6,18 @@ import pandas as pd
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from app import storage
+from app import storage, theme
 from scripts.data import PRODUCTION, ROOT
 from scripts.drift import check_drift
 
 st.set_page_config(page_title="CardSight monitoring", page_icon="🃏", layout="wide")
-st.title("Monitoring")
+theme.apply()
 
 card = json.loads((PRODUCTION / "model_card.json").read_text(encoding="utf-8"))
 reference = json.loads((PRODUCTION / "reference_scores.json").read_text())
-st.caption(f'Production model v{card["version"]} ({card["kind"]}) · data {card["data_version"]} · '
-           f'code {card["code_commit"]} · trained {card["created"]}')
+theme.title("Monitoring", "How the live model is doing",
+            f'Production model v{card["version"]} ({card["kind"]}) · data {card["data_version"]} · '
+            f'code {card["code_commit"]} · trained {card["created"]}')
 
 
 def show_drift(result: dict):
@@ -41,7 +42,7 @@ else:
     c.metric("Override rate", f"{1 - decided.accepted.mean():.0%}" if len(decided) else "n/a")
     d.metric("Median response", f"{df.latency_ms.median():.0f} ms" if len(df) else "n/a")
     st.subheader("Match score per prediction")
-    st.line_chart(df.reset_index(drop=True).score)
+    st.line_chart(df.reset_index(drop=True).score, color="#F0CB6B")
 
 st.subheader("Drift check on the last 100 predictions")
 show_drift(check_drift([] if df.empty else df.score.tail(100).tolist(), reference))

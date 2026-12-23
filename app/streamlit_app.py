@@ -8,7 +8,7 @@ import requests
 import streamlit as st
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from app import storage
+from app import storage, theme
 from scripts.data import EmbeddingSet, sha256
 from scripts.distort import phone_photo
 from scripts.embed import Embedder
@@ -16,6 +16,7 @@ from scripts.registry import load_model
 from scripts.search import CardIndex
 
 st.set_page_config(page_title="CardSight", page_icon="🃏", layout="wide")
+theme.apply()
 
 
 @st.cache_resource(show_spinner="Loading the model (first visit only)...")
@@ -27,10 +28,9 @@ def load():
 
 embedder, head, model_card, index, data = load()
 
-st.title("CardSight")
-st.write("Suggests which Pokémon card is in an image. **You make the final call**, and every decision is logged.")
-st.caption(f'Model v{model_card["version"]} ({model_card["kind"]}) · searches {len(index.cards):,} cards · '
-           "images are not stored, only a hash and an embedding")
+theme.title("CardSight", "It suggests which Pokémon card is in your image. You make the final call.",
+            f'Model v{model_card["version"]} · searches {len(index.cards):,} cards · '
+            "decisions are logged; images are not stored, only a hash and an embedding")
 
 left, right = st.columns([1, 2], gap="large")
 
@@ -52,7 +52,8 @@ with left:
 
 photo = st.session_state.get("photo")
 if photo is None:
-    right.info("Upload a card or try a sample to start.")
+    with right:
+        theme.empty_table()
     st.stop()
 
 if st.session_state.get("photo_hash") != sha256(photo):         # a new image: predict once and log it
@@ -72,12 +73,7 @@ matches, pid = st.session_state.matches, st.session_state.pid
 left.image(photo, caption="Simulated photo of a sample card" if st.session_state.source == "sample" else "Your image")
 
 with right:
-    st.subheader(f'Suggestion: {matches[0]["name"]}, {matches[0]["set"]}')
-    st.caption(f'Similarity {matches[0]["score"]:.2f} (1 is identical; this is not a probability) · '
-               f"{st.session_state.latency:.0f} ms")
-    for col, m in zip(st.columns(5), matches):
-        col.image(m["image_url"])
-        col.caption(f'{m["name"]}  \n{m["set"]}  \n{m["score"]:.2f}')
+    theme.suggestion(matches[0], st.session_state.latency)
 
     if st.session_state.done:
         st.success(st.session_state.done)
@@ -95,6 +91,9 @@ with right:
             storage.log_decision(pid, None if choice == "Not in the list" else choice, accepted=False)
             st.session_state.done = "Correction logged."
             st.rerun()
+
+    st.subheader("Next closest")
+    theme.other_matches(matches[1:])
 
 st.divider()
 st.caption("Card data: PokemonCards dataset by TheFusion21 on Hugging Face (CC BY-NC 4.0). Images from pokemontcg.io. "
